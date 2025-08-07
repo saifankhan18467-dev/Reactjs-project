@@ -1,0 +1,63 @@
+/* Navbar Container */
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 50;
+}
+
+/* Logo Styling */
+.navbar-logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2563eb; /* A shade of blue */
+  text-decoration: none;
+}
+
+
+/* Navigation Links */
+.navbar-links {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .navbar-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+.navbar-link {
+  color: #4b5563; /* A shade of gray */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-link:hover {
+  color: #2563eb;
+}
+
+/* Call-to-Action Button */
+.navbar-button {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px; /* This creates a fully rounded shape */
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-button:hover {
+  background-color: #1e40af; /* A darker shade of blue on hover */
+}
