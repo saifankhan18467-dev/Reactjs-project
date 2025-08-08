@@ -1,63 +1,171 @@
-/* Navbar Container */
-.navbar {
-  background-color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 1rem 1.5rem;
+/* General Navbar Styles */
+.navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: fixed;
-  width: 100%;
-  top: 0;
-  left: 0;
-  z-index: 50;
+  padding: 1.5rem 2rem;
+  background-color: #ffffff;
+  border-bottom: none;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 50px;
+  margin: 1rem 2rem;
+  
+  /* Sticky Navbar Styles */
+  position: sticky;
+  top: 1rem;
+  z-index: 100;
 }
 
-/* Logo Styling */
-.navbar-logo a {
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-text {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #2563eb; /* A shade of blue */
-  text-decoration: none;
+  color: #333333;
 }
 
+/* Hamburger Menu Icon (Always Visible) */
+.menu-toggle {
+  display: block;
+  cursor: pointer;
+  z-index: 1000;
+}
 
-/* Navigation Links */
+.hamburger {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  position: relative;
+  transition: all 0.15s ease-in-out;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  transition: all 0.15s ease-in-out;
+}
+
+.hamburger::before {
+  transform: translateY(-8px);
+}
+
+.hamburger::after {
+  transform: translateY(8px);
+}
+
+/* Hamburger Open State */
+.hamburger.open {
+  transform: rotate(45deg);
+}
+
+.hamburger.open::before {
+  transform: rotate(-90deg) translate(-8px, 0);
+}
+
+.hamburger.open::after {
+  transform: rotate(-90deg) translate(8px, 0);
+}
+
+/* Navbar Menu (Hidden by Default, Now with proper hiding) */
+.navbar-menu {
+  flex-direction: column;
+  position: absolute;
+  top: 70px;
+  right: 1rem;
+  width: 250px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+  /* --- Hiding and Transition Properties --- */
+  transform: translateX(110%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.15s ease-in-out, opacity 0.15s ease-in-out, visibility 0.15s;
+  
+  padding: 1rem;
+  z-index: 999;
+}
+
+/* Navbar Menu Open State */
+.navbar-menu.open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Link and Button Styling */
 .navbar-links {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1rem;
+  padding: 0;
 }
 
-@media (min-width: 768px) {
-  .navbar-links {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
+.navbar-links li {
+  margin: 0.5rem 0;
 }
 
-.navbar-link {
-  color: #4b5563; /* A shade of gray */
+.navbar-links a {
   text-decoration: none;
+  color: #555555;
+  font-size: 1rem;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
-.navbar-link:hover {
-  color: #2563eb;
+.navbar-links a:hover {
+  color: #007bff;
 }
 
-/* Call-to-Action Button */
-.navbar-button {
-  background-color: #2563eb;
-  color: #ffffff;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px; /* This creates a fully rounded shape */
-  font-weight: 600;
+.navbar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.sign-up-btn,
+.book-a-demo-btn {
+  padding: 0.75rem 1.5rem;
   border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  width: 100%;
 }
 
-.navbar-button:hover {
-  background-color: #1e40af; /* A darker shade of blue on hover */
+.sign-up-btn {
+  background-color: transparent;
+  color: #007bff;
+  border: 1px solid #007bff;
+}
+
+.sign-up-btn:hover {
+  background-color: #f0f8ff;
+}
+
+.book-a-demo-btn {
+  background-color: #007bff;
+  color: #ffffff;
+  border: 1px solid #007bff;
+}
+
+.book-a-demo-btn:hover {
+  background-color: #0056b3;
 }
